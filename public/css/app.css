@@ -1,0 +1,121 @@
+:root {
+    --cz-blue: #0b3d91;
+    --cz-blue-dark: #082a66;
+    --cz-green: #1fa855;
+    --cz-green-dark: #16803f;
+    --cz-light: #f4f7fb;
+}
+
+body {
+    background-color: var(--cz-light);
+    font-family: 'Segoe UI', Roboto, sans-serif;
+}
+
+/* Navbar */
+.cz-navbar {
+    background: linear-gradient(90deg, var(--cz-blue) 0%, var(--cz-blue-dark) 100%);
+    padding: .65rem 0;
+}
+.cz-navbar .navbar-brand { color: #fff; font-size: 1.35rem; }
+.cz-btn-outline { border: 1px solid rgba(255,255,255,.4); }
+
+/* Layout */
+.cz-layout { display: flex; min-height: calc(100vh - 60px); }
+.cz-sidebar {
+    width: 240px;
+    background: #ffffff;
+    border-right: 1px solid #e5e9f0;
+    flex-shrink: 0;
+    transition: margin-left .2s ease;
+}
+.cz-sidebar .nav-link {
+    color: #333;
+    padding: .65rem 1.25rem;
+    font-weight: 500;
+    border-left: 3px solid transparent;
+}
+.cz-sidebar .nav-link i { width: 22px; display: inline-block; color: var(--cz-blue); }
+.cz-sidebar .nav-link:hover { background: #eef3fb; }
+.cz-sidebar .nav-link.active {
+    background: #eaf7ef;
+    border-left-color: var(--cz-green);
+    color: var(--cz-green-dark);
+    font-weight: 600;
+}
+.cz-sidebar .nav-link.active i { color: var(--cz-green-dark); }
+
+.cz-content { flex-grow: 1; min-width: 0; }
+
+@media (max-width: 991.98px) {
+    .cz-sidebar { position: fixed; left: -260px; top: 60px; bottom: 0; z-index: 1030; box-shadow: 2px 0 8px rgba(0,0,0,.08); }
+    .cz-sidebar.show { left: 0; }
+}
+
+/* Dashboard cards */
+.cz-stat-card {
+    border: none;
+    border-radius: 14px;
+    color: #fff;
+    padding: 1.25rem;
+    box-shadow: 0 6px 18px rgba(0,0,0,.08);
+}
+.cz-stat-card .stat-value { font-size: 2rem; font-weight: 700; }
+.cz-stat-card .stat-label { opacity: .9; font-size: .85rem; text-transform: uppercase; letter-spacing: .04em; }
+.cz-stat-card .stat-icon { font-size: 2.2rem; opacity: .35; }
+
+.bg-cz-blue { background: linear-gradient(135deg, var(--cz-blue), #1a56c4); }
+.bg-cz-green { background: linear-gradient(135deg, var(--cz-green), #27c76a); }
+.bg-cz-orange { background: linear-gradient(135deg, #e07b16, #f5a742); }
+.bg-cz-purple { background: linear-gradient(135deg, #6a2fb0, #9256d9); }
+.bg-cz-red { background: linear-gradient(135deg, #c0392b, #e0574a); }
+.bg-cz-teal { background: linear-gradient(135deg, #128f8f, #1cbcbc); }
+
+.card { border-radius: 12px; border: 1px solid #eaeef4; }
+.cz-card-header { background: #fff; border-bottom: 2px solid var(--cz-green); font-weight: 600; }
+
+.btn-cz-primary { background: var(--cz-blue); border-color: var(--cz-blue); color:#fff; }
+.btn-cz-primary:hover { background: var(--cz-blue-dark); border-color: var(--cz-blue-dark); color:#fff; }
+.btn-cz-success { background: var(--cz-green); border-color: var(--cz-green); color:#fff; }
+.btn-cz-success:hover { background: var(--cz-green-dark); border-color: var(--cz-green-dark); color:#fff; }
+
+.badge-status-live { background: #e0574a; }
+.badge-status-scheduled { background: #6c8ebf; }
+.badge-status-completed { background: var(--cz-green); }
+.badge-status-abandoned, .badge-status-postponed { background: #9a9a9a; }
+.badge-status-toss_completed { background: #e0a942; }
+.badge-status-innings_break { background: #8a63d2; }
+
+/* Auth pages */
+.cz-auth-body {
+    background: linear-gradient(135deg, var(--cz-blue) 0%, var(--cz-green) 100%);
+    min-height: 100vh;
+    display: flex; align-items: center; justify-content: center;
+}
+.cz-auth-wrapper { width: 100%; max-width: 440px; padding: 1rem; }
+.cz-auth-card { border-radius: 16px; border: none; padding: 2rem; }
+.cz-auth-logo { font-size: 2.6rem; color: var(--cz-green); }
+
+/* Live scoring */
+.cz-scoreboard {
+    background: linear-gradient(135deg, var(--cz-blue), var(--cz-blue-dark));
+    color: #fff;
+    border-radius: 14px;
+    padding: 1.5rem;
+}
+.cz-scoreboard .big-score { font-size: 2.5rem; font-weight: 700; }
+.ball-chip {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 34px; height: 34px; border-radius: 50%;
+    background: #eef3fb; font-weight: 700; font-size: .85rem; color: #333;
+}
+.ball-chip.wicket { background: #e0574a; color: #fff; }
+.ball-chip.boundary4 { background: var(--cz-green); color: #fff; }
+.ball-chip.boundary6 { background: var(--cz-blue); color: #fff; }
+.ball-chip.extra { background: #f5c542; color: #333; }
+
+.weather-warning {
+    background: #fff3cd; border: 1px solid #ffe08a; color: #7a5b00;
+    border-radius: 10px; padding: .75rem 1rem; font-weight: 500;
+}
+
+.table thead { background: #f0f4fa; }
